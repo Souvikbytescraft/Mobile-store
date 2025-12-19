@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Premium Footer - MobileHub</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding-top: 50px;
+    }
+
+    /* Premium Footer Styles */
+    .footer {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+      backdrop-filter: blur(10px);
+      color: #e2e8f0;
+      padding: 60px 0 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    /* Transparent Glass Container */
+    .footer-col {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 30px;
+      transition: all 0.3s ease;
+    }
+
+    .footer-col:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(102, 126, 234, 0.5);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+    }
+
+    .footer-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+    }
+
+    .logo-icon {
+      font-size: 32px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+    }
+
+    .footer-text {
+      color: #cbd5e1;
+      line-height: 1.8;
+      margin-bottom: 20px;
+      font-size: 15px;
+    }
+
+    .footer-heading {
+      font-size: 20px;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-heading::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: linear-gradient(180deg, #667eea, #764ba2);
+      border-radius: 2px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .footer-links a:hover {
+      color: #fff;
+      background: rgba(102, 126, 234, 0.2);
+      padding-left: 20px;
+    }
+
+    .footer-links i {
+      width: 20px;
+      color: #667eea;
+    }
+
+    /* Payment Methods */
+    .payment-methods {
+      margin-top: 25px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .payment-methods h4 {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .payment-icons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .payment-icons i,
+    .payment-icons span {
+      font-size: 28px;
+      color: #667eea;
+      transition: all 0.3s ease;
+    }
+
+    .payment-icons span {
+      font-size: 14px;
+      font-weight: 600;
+      padding: 6px 12px;
+      background: rgba(102, 126, 234, 0.2);
+      border-radius: 6px;
+    }
+
+    .payment-icons i:hover,
+    .payment-icons span:hover {
+      transform: scale(1.2);
+      color: #764ba2;
+    }
+
+    /* Contact Info */
+    .contact-info p {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 15px;
+      color: #cbd5e1;
+      line-height: 1.6;
+    }
+
+    .contact-info i {
+      color: #667eea;
+      margin-top: 3px;
+      font-size: 18px;
+    }
+
+    .contact-info a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .contact-info a:hover {
+      color: #667eea;
+    }
+
+    /* Map Container */
+    .map-container {
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid rgba(102, 126, 234, 0.3);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Newsletter Section */
+    .newsletter-section {
+      background: rgba(102, 126, 234, 0.1);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      border-radius: 16px;
+      padding: 30px;
+      margin-bottom: 40px;
+    }
+
+    .newsletter-section h3 {
+      color: #fff;
+      margin-bottom: 10px;
+      font-size: 24px;
+    }
+
+    .newsletter-section p {
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 10px;
+      max-width: 500px;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 14px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-form input:focus {
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .newsletter-form button {
+      padding: 14px 30px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .newsletter-form button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Footer Bottom */
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 30px 0;
+    }
+
+    .footer-bottom-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .social-section h4 {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-icons a {
+      width: 45px;
+      height: 45px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50%;
+      color: #cbd5e1;
+      font-size: 18px;
+      transition: all 0.3s ease;
+    }
+
+    .social-icons a:hover {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-color: transparent;
+      color: #fff;
+      transform: translateY(-5px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .copyright {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    .footer-legal {
+      margin-top: 10px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-legal a {
+      color: #cbd5e1;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-legal a:hover {
+      color: #667eea;
+    }
+
+    /* Chatbot Styles */
+    .chatbot-container {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 1000;
+    }
+
+    .chatbot-button {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      color: #fff;
+      font-size: 28px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      position: relative;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+      }
+
+      50% {
+        box-shadow: 0 8px 35px rgba(102, 126, 234, 0.6);
+      }
+    }
+
+    .chatbot-button:hover {
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .chatbot-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 22px;
+      height: 22px;
+      background: #ef4444;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      border: 2px solid #0f172a;
+    }
+
+    .chatbot-window {
+      position: fixed;
+      bottom: 110px;
+      right: 30px;
+      width: 380px;
+      height: 550px;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      animation: slideUp 0.3s ease;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chatbot-window.active {
+      display: flex;
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .chatbot-header-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .chatbot-avatar {
+      width: 45px;
+      height: 45px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .chatbot-status {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chatbot-status h4 {
+      color: #fff;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .chatbot-status span {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .online-dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      animation: blink 2s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.3;
+      }
+    }
+
+    .chatbot-close {
+      background: rgba(255, 255, 255, 0.2);
+      border: none;
+      color: #fff;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+    }
+
+    .chatbot-close:hover {
+      background: rgba(255, 255, 255, 0.3);
+      transform: rotate(90deg);
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .chatbot-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .chatbot-messages::-webkit-scrollbar-thumb {
+      background: rgba(102, 126, 234, 0.5);
+      border-radius: 3px;
+    }
+
+    .message {
+      display: flex;
+      gap: 10px;
+      animation: messageSlide 0.3s ease;
+    }
+
+    @keyframes messageSlide {
+      from {
+        opacity: 0;
+        transform: translateX(-10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .message.user {
+      flex-direction: row-reverse;
+    }
+
+    .message-avatar {
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .message.user .message-avatar {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .message-content {
+      max-width: 75%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: rgba(102, 126, 234, 0.15);
+      color: #e2e8f0;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .message.user .message-content {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+    }
+
+    .quick-replies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 20px 15px;
+    }
+
+    .quick-reply {
+      padding: 8px 16px;
+      background: rgba(102, 126, 234, 0.15);
+      border: 1px solid rgba(102, 126, 234, 0.3);
+      border-radius: 20px;
+      color: #cbd5e1;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .quick-reply:hover {
+      background: rgba(102, 126, 234, 0.3);
+      color: #fff;
+    }
+
+    .chatbot-input-container {
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.03);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      gap: 10px;
+    }
+
+    .chatbot-input {
+      flex: 1;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .chatbot-input:focus {
+      border-color: #667eea;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .chatbot-send {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .chatbot-send:hover {
+      transform: scale(1.1);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    /* Back to Top */
+    .back-to-top {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .back-to-top.visible {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .back-to-top:hover {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      transform: translateY(-5px);
+    }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(15, 23, 42, 0.98);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(102, 126, 234, 0.3);
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      z-index: 999;
+      transform: translateY(100%);
+      transition: transform 0.3s ease;
+    }
+
+    .cookie-banner.active {
+      transform: translateY(0);
+    }
+
+    .cookie-content {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      flex: 1;
+    }
+
+    .cookie-content i {
+      font-size: 32px;
+      color: #667eea;
+    }
+
+    .cookie-content p {
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .btn-secondary {
+      padding: 10px 25px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border: none;
+      border-radius: 8px;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .cookie-actions a {
+      color: #667eea;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    @media (max-width: 768px) {
+      .footer-main {
+        grid-template-columns: 1fr;
+      }
+
+      .chatbot-window {
+        width: calc(100% - 40px);
+        right: 20px;
+        left: 20px;
+      }
+
+      .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .cookie-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Premium Footer -->
+  <footer class="footer">
+    <div class="container">
+      <!-- Newsletter Section -->
+      <div class="newsletter-section">
+        <h3><i class="fas fa-envelope-open-text"></i> Stay Updated!</h3>
+        <p>Subscribe to get special offers, free giveaways, and exclusive deals.</p>
+        <form class="newsletter-form" onsubmit="return subscribeNewsletter(event)">
+          <input type="email" placeholder="Enter your email address" required>
+          <button type="submit"><i class="fas fa-paper-plane"></i> Subscribe</button>
+        </form>
+      </div>
+
+      <div class="footer-main">
+        <!-- About Column -->
+        <div class="footer-col">
+          <h3 class="footer-title">
+            <span class="logo-icon" aria-hidden="true">📱</span> MobileHub
+          </h3>
+          <p class="footer-text">
+            India's most trusted online mobile store since 2020. Genuine products • Best prices • Fast delivery
+            nationwide across all major cities.
+          </p>
+          <div class="payment-methods">
+            <h4>We Accept:</h4>
+            <div class="payment-icons">
+              <i class="fab fa-cc-visa"></i>
+              <i class="fab fa-cc-mastercard"></i>
+              <i class="fab fa-cc-amex"></i>
+              <i class="fab fa-cc-paypal"></i>
+              <span>Paytm</span>
+              <span>PhonePe</span>
+              <span>GPay</span>
+              <span>UPI</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="/"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="#products"><i class="fas fa-mobile-alt"></i> All Products</a></li>
+            <li><a href="/deals"><i class="fas fa-fire"></i> Hot Deals</a></li>
+            <li><a href="/brands"><i class="fas fa-tags"></i> Top Brands</a></li>
+            <li><a href="/compare"><i class="fas fa-balance-scale"></i> Compare Phones</a></li>
+            <li><a href="/trade-in"><i class="fas fa-exchange-alt"></i> Trade-In Program</a></li>
+            <li><a href="/emi"><i class="fas fa-credit-card"></i> EMI Options</a></li>
+          </ul>
+        </div>
+
+        <!-- Customer Service -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Customer Service</h4>
+          <ul class="footer-links">
+            <li><a href="/shipping"><i class="fas fa-shipping-fast"></i> Shipping Info</a></li>
+            <li><a href="/returns"><i class="fas fa-undo"></i> Returns & Refund</a></li>
+            <li><a href="/warranty"><i class="fas fa-shield-alt"></i> Warranty Policy</a></li>
+            <li><a href="/faq"><i class="fas fa-question-circle"></i> FAQ</a></li>
+            <li><a href="/contact"><i class="fas fa-envelope"></i> Contact Us</a></li>
+            <li><a href="/track"><i class="fas fa-map-marked-alt"></i> Track Order</a></li>
+            <li><a href="/support"><i class="fas fa-headset"></i> Live Support</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact & Map -->
+        <div class="footer-col">
+          <h4 class="footer-heading">Visit Our Store</h4>
+          <div class="contact-info">
+            <p>
+              <i class="fas fa-map-marker-alt"></i>
+              <span>City Centre Mall, 2nd Floor,<br>
+                DC Block, Sector 1, Salt Lake,<br>
+                Kolkata, West Bengal 700064</span>
+            </p>
+            <p>
+              <i class="fas fa-phone"></i>
+              <a href="tel:+919876543210">+91 98765-43210</a>
+            </p>
+            <p>
+              <i class="fas fa-whatsapp"></i>
+              <a href="https://wa.me/919876543210">+91 98765-43210</a>
+            </p>
+            <p>
+              <i class="fas fa-envelope"></i>
+              <a href="mailto:support@mobilehub.in">support@mobilehub.in</a>
+            </p>
+            <p>
+              <i class="fas fa-clock"></i>
+              <span>10 AM - 9 PM (Mon-Sat)<br>11 AM - 7 PM (Sunday)</span>
+            </p>
+          </div>
+
+          <!-- Google Map Embed for Kolkata -->
+          <div class="map-container">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3684.094732221676!2d88.36348731495756!3d22.572645985184743!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a0277a9b3f4f4f7%3A0x5a4c9c0e9f7f4f4f!2sSalt%20Lake%20City%2C%20Kolkata!5e0!3m2!1sen!2sin!4v1700000000000"
+              width="100%" height="200" style="border:0;" allowfullscreen="" loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade" title="MobileHub Store Location - Kolkata">
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <div class="footer-bottom-content">
+          <div class="social-section">
+            <h4>Follow Us on Social Media:</h4>
+            <div class="social-icons">
+              <a href="https://facebook.com/mobilehubindia" aria-label="Facebook" target="_blank" rel="noopener">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="https://instagram.com/mobilehubindia" aria-label="Instagram" target="_blank" rel="noopener">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="https://youtube.com/@mobilehubindia" aria-label="YouTube" target="_blank" rel="noopener">
+                <i class="fab fa-youtube"></i>
+              </a>
+              <a href="https://twitter.com/mobilehubindia" aria-label="Twitter" target="_blank" rel="noopener">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="https://linkedin.com/company/mobilehubindia" aria-label="LinkedIn" target="_blank"
+                rel="noopener">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+              <a href="https://t.me/mobilehubindia" aria-label="Telegram" target="_blank" rel="noopener">
+                <i class="fab fa-telegram-plane"></i>
+              </a>
+              <a href="https://wa.me/919876543210" aria-label="WhatsApp" aria- label ="Whatsapp" target="_blank" rel="noopener"> 
+              <i class="fab fa-Whatsapp-plane"></i>
+              </a>
+              </div>
+              </body>
+              </html>

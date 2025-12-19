@@ -1,0 +1,354 @@
+/* component.css - Ultra-Premium Reusable UI Components (2025 Edition) */
+
+/* Advanced CSS Variables with Dynamic Color Scheme */
+:root {
+  --primary: #4361ee;
+  --primary-dark: #3f37c9;
+  --primary-light: #4895ef;
+  --secondary: #7209b7;
+  --accent: #f72585;
+  --success: #4cc9f0;
+  --danger: #ef233c;
+  --warning: #ffbe0b;
+  --gradient-primary: linear-gradient(135deg, #4361ee, #4895ef, #7209b7);
+  --gradient-accent: linear-gradient(135deg, #f72585, #b5179e, #7209b7);
+  --gradient-success: linear-gradient(135deg, #4cc9f0, #4361ee);
+  --glass-bg: rgba(255, 255, 255, 0.15);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  --text-glow: 0 0 20px rgba(67, 97, 238, 0.4);
+  --border-radius: 16px;
+  --border-radius-sm: 12px;
+  --border-radius-lg: 24px;
+  --shadow-sm: 0 6px 12px rgba(0, 0, 0, 0.1);
+  --shadow-md: 0 15px 35px rgba(0, 0, 0, 0.15);
+  --shadow-lg: 0 25px 50px rgba(0, 0, 0, 0.2);
+  --transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: all 0.3s ease;
+  --font-main: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* Enhanced Reset & Base with Smooth Scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  line-height: 1.7;
+  color: var(--gray-900);
+  background: linear-gradient(135deg, #f0f4ff, #e0e7ff, #f5f7ff);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Main Container with Subtle 3D Depth */
+.container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Ultra-Premium Buttons with 3D Glassmorphism & Glow */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  overflow: hidden;
+  transition: var(--transition);
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transform: perspective(800px);
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: inherit;
+  opacity: 0;
+  transition: var(--transition);
+  z-index: -1;
+}
+
+.btn-primary {
+  background: var(--gradient-primary);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-primary:hover {
+  transform: translateY(-6px) scale(1.05) rotateX(5deg);
+  box-shadow: var(--shadow-lg), var(--text-glow);
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
+}
+
+.btn-secondary {
+  background: var(--gradient-accent);
+  color: white;
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary:hover {
+  transform: translateY(-6px) scale(1.05) rotateX(5deg);
+  box-shadow: var(--shadow-lg), 0 0 25px rgba(114, 9, 183, 0.4);
+}
+
+.btn-large {
+  padding: 18px 36px;
+  font-size: 1.2rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Icon Button with Floating Animation */
+.btn-icon {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  color: var(--primary);
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-icon:hover {
+  transform: translateY(-8px) rotate(15deg);
+  background: white;
+  color: var(--primary-dark);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Premium Cards with Deep 3D Hover & Inner Glow */
+.card {
+  background: white;
+  border-radius: var(--border-radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+  position: relative;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-md);
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--gradient-primary);
+  opacity: 0;
+  transition: var(--transition);
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.card:hover {
+  transform: translateY(-15px) scale(1.02) rotateX(5deg);
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(67, 97, 238, 0.3);
+}
+
+.card:hover::before {
+  opacity: 0.08;
+}
+
+/* Enhanced Form Inputs with Floating Glow */
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  border-radius: var(--border-radius-sm);
+  font-size: 1rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: white;
+  box-shadow: 0 0 0 4px rgba(67, 97, 238, 0.25), var(--text-glow);
+  transform: scale(1.02);
+}
+
+/* Premium Modal with Glassmorphism & 3D Entrance */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(15px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 1000;
+}
+
+.modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal-content {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--border-radius-lg);
+  max-width: 560px;
+  width: 92%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-lg), 0 0 60px rgba(67, 97, 238, 0.2);
+  animation: modalPop3D 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: perspective(1000px);
+}
+
+@keyframes modalPop3D {
+  from {
+    transform: scale(0.8) rotateX(-15deg);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) rotateX(0);
+    opacity: 1;
+  }
+}
+
+/* Dynamic Toast with Bounce & Glow */
+.toast {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--gray-900), var(--gray-800));
+  color: white;
+  padding: 18px 36px;
+  border-radius: 50px;
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border);
+  z-index: 2000;
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  animation: toastBounce 0.6s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(-15px);
+}
+
+@keyframes toastBounce {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(-30px);
+  }
+}
+
+/* Enhanced Spinner with Gradient */
+.spinner {
+  border: 5px solid rgba(67, 97, 238, 0.2);
+  border-top: 5px solid var(--primary);
+  border-right: 5px solid var(--success);
+  border-bottom: 5px solid var(--accent);
+  border-left: 5px solid var(--warning);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1.2s linear infinite;
+  margin: 30px auto;
+  box-shadow: 0 0 20px rgba(67, 97, 238, 0.3);
+}
+
+/* Ultra 3D Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  background: var(--gradient-primary);
+  color: white;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+  opacity: 0;
+  visibility: hidden;
+  transition: var(--transition);
+  z-index: 999;
+  animation: floatPulse 4s ease-in-out infinite;
+}
+
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.back-to-top:hover {
+  transform: scale(1.2) translateY(-10px) rotate(360deg);
+  box-shadow: 0 20px 40px rgba(67, 97, 238, 0.5);
+}
+
+@keyframes floatPulse {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-15px);
+  }
+};

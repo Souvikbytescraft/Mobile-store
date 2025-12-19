@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - MobileHub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="container">
+      <nav class="navbar">
+        <a href="index.html" class="logo">📱 MobileHub</a>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container checkout-page">
+    <h1>Secure Checkout</h1>
+    <div class="checkout-grid">
+      <div class="checkout-form">
+        <form id="checkoutForm">
+          <h2>Shipping Address</h2>
+          <input type="text" placeholder="Full Name" required>
+          <input type="tel" placeholder="Phone Number" required>
+          <input type="text" placeholder="Address Line 1" required>
+          <input type="text" placeholder="Address Line 2 (Optional)">
+          <select required>
+            <option value="">Select Division</option>
+            <option>Dhaka</option>
+            <option>Chittagong</option>
+            <!-- Add more -->
+          </select>
+          <input type="text" placeholder="City" required>
+
+          <h2>Payment Method</h2>
+          <label><input type="radio" name="payment" value="cod" checked> Cash on Delivery</label>
+          <label><input type="radio" name="payment" value="bkash"> bKash / Nagad</label>
+          <label><input type="radio" name="payment" value="card"> Credit/Debit Card</label>
+
+          <button type="submit" class="btn-primary btn-large btn-block">
+            Complete Order
+          </button>
+        </form>
+      </div>
+
+      <div class="order-summary">
+        <h2>Order Summary</h2>
+        <div class="summary-item">
+          <span>iPhone 15 Pro × 1</span>
+          <span>৳145,000</span>
+        </div>
+        <div class="summary-item">
+          <span>Delivery</span>
+          <span>Free</span>
+        </div>
+        <hr>
+        <div class="summary-total">
+          <strong>Total</strong>
+          <strong>৳145,000</strong>
+        </div>
+        <div class="secure-note">
+          <i class="fas fa-lock"></i> Your payment information is secure and encrypted.
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2025 MobileHub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>
